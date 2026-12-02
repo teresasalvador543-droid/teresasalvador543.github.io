@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proceso de Admisión | Ingeniería en Software - ITSON</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background-color: #ffffff;
+      color: #063b66;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* --- ENCABEZADO --- */
+    header {
+      width: 100%;
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      animation: bajarHeader 0.55s ease-out;
+    }
+
+    @keyframes bajarHeader {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      transition: transform 0.25s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.03);
+    }
+
+    .logo img {
+      height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #063b66;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    nav a:not(.btn-portal)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 3px;
+      background-color: #f5b427;
+      transition: width 0.28s ease;
+    }
+
+    nav a:not(.btn-portal):hover::after,
+    nav a.active:not(.btn-portal)::after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: #0d5d99;
+    }
+
+    .btn-portal {
+      background-color: #f5b427;
+      color: #063b66 !important;
+      padding: 9px 20px !important;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      font-size: 0.88rem !important;
+      box-shadow: 0 2px 6px rgba(245, 180, 39, 0.35);
+      transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-portal:hover {
+      background-color: #e0a11b !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(245, 180, 39, 0.45);
+    }
+
+    /* --- BANNER CON IMAGEN DIFUMINADA Y ANIMACIÓN --- */
+    .banner-seccion {
+      max-width: 1200px;
+      margin: 28px auto 0;
+      padding: 0 5%;
+    }
+
+    .banner-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border-bottom: 4px solid #f5b427;
+      padding: 40px 44px;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(6, 59, 102, 0.14);
+      background:
+        linear-gradient(
+          90deg,
+          rgba(6, 59, 102, 0.92) 0%,
+          rgba(13, 93, 153, 0.78) 55%,
+          rgba(6, 59, 102, 0.45) 100%
+        ),
+        url("admision-banner.jpg") center / cover no-repeat;
+    }
+
+    .banner-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      background: radial-gradient(
+        circle at 85% 50%,
+        rgba(245, 180, 39, 0.18) 0%,
+        rgba(6, 59, 102, 0.35) 100%
+      );
+      animation: respirarLuz 6s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes respirarLuz {
+      from { opacity: 0.85; transform: scale(1); }
+      to { opacity: 1; transform: scale(1.03); }
+    }
+
+    .banner-contenido {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+    }
+
+    @keyframes aparecerBanner {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-a1 { opacity: 0; animation: aparecerBanner 0.6s ease-out 0.1s forwards; }
+    .anim-a2 { opacity: 0; animation: aparecerBanner 0.6s ease-out 0.22s forwards; }
+    .anim-a3 { opacity: 0; animation: aparecerBanner 0.6s ease-out 0.34s forwards; }
+    .anim-a4 { opacity: 0; animation: aparecerBanner 0.6s ease-out 0.46s forwards; }
+
+    .banner-etiqueta {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f5b427;
+      margin-bottom: 8px;
+    }
+
+    .banner-card h1 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+
+    .banner-card h1 span {
+      color: #b9ddf5;
+    }
+
+    .banner-frase {
+      font-size: 1.05rem;
+      color: #eaf5ff;
+      margin-bottom: 20px;
+    }
+
+    .btn-regresar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #f5b427;
+      color: #063b66;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transition: transform 0.22s, background-color 0.22s, box-shadow 0.22s;
+    }
+
+    .btn-regresar:hover {
+      background-color: #e0a11b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    /* --- ZONA DE CONTENIDO --- */
+    .zona-admision {
+      margin-top: 32px;
+      background: linear-gradient(180deg, #e6f3fc 0%, #cce6f8 100%);
+      border-top: 3px solid #f5b427;
+      padding: 46px 5% 64px;
+      flex: 1;
+    }
+
+    .contenedor-admision {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .bloque-titulo {
+      margin-bottom: 20px;
+    }
+
+    .bloque-titulo h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #063b66;
+      margin-bottom: 4px;
+      display: inline-block;
+      padding-bottom: 4px;
+      border-bottom: 3px solid #f5b427;
+    }
+
+    .bloque-titulo p {
+      font-size: 0.94rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .grid-perfil {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+
+    .tarjeta-admision {
+      background-color: #ffffff;
+      border: 1.5px solid #9ecbe9;
+      border-top: 4px solid #f5b427;
+      border-radius: 18px;
+      padding: 26px 24px;
+      box-shadow: 0 8px 20px rgba(6, 59, 102, 0.07);
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.5s ease,
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .tarjeta-admision.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tarjeta-admision.visible:hover {
+      transform: translateY(-5px);
+      border-color: #f5b427;
+      box-shadow: 0 14px 26px rgba(6, 59, 102, 0.12);
+    }
+
+    .etiqueta-pill {
+      display: inline-block;
+      background-color: #fffdf5;
+      border: 1px solid #f5b427;
+      color: #063b66;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .tarjeta-admision h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #063b66;
+      margin-bottom: 12px;
+    }
+
+    .tarjeta-admision p {
+      font-size: 0.92rem;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .lista-estilo {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .lista-estilo li {
+      padding-left: 18px;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .lista-estilo li:hover {
+      transform: translateX(4px);
+    }
+
+    .lista-estilo li::before {
+      content: "▸";
+      color: #e0a11b;
+      font-weight: 800;
+      position: absolute;
+      left: 0;
+    }
+
+    .grid-requisitos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .paso-requisito {
+      background-color: #ffffff;
+      border: 1.5px solid #9ecbe9;
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: 0 6px 16px rgba(6, 59, 102, 0.06);
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.5s ease,
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .paso-requisito.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .paso-requisito.visible:hover {
+      transform: translateY(-4px);
+      border-color: #f5b427;
+      box-shadow: 0 12px 22px rgba(6, 59, 102, 0.11);
+    }
+
+    .num-paso {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #063b66;
+      color: #f5b427;
+      border: 2px solid #f5b427;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .paso-requisito:hover .num-paso {
+      transform: scale(1.12) rotate(6deg);
+      background-color: #f5b427;
+      color: #063b66;
+    }
+
+    .paso-requisito p {
+      font-size: 0.9rem;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    .caja-solicitud {
+      background-color: #063b66;
+      color: #ffffff;
+      border-radius: 18px;
+      border-bottom: 4px solid #f5b427;
+      padding: 26px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 24px rgba(6, 59, 102, 0.16);
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .caja-solicitud.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .caja-solicitud h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #f5b427;
+      margin-bottom: 4px;
+    }
+
+    .caja-solicitud p {
+      font-size: 0.9rem;
+      color: #dbeeff;
+    }
+
+    .btn-solicitud {
+      position: relative;
+      overflow: hidden;
+      background-color: #f5b427;
+      color: #063b66;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 12px 24px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(245, 180, 39, 0.35);
+      transition: transform 0.22s, background-color 0.22s, box-shadow 0.22s;
+      white-space: nowrap;
+    }
+
+    .btn-solicitud::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.55),
+        transparent
+      );
+      transform: skewX(-25deg);
+      animation: brilloSolicitud 3.8s infinite;
+    }
+
+    @keyframes brilloSolicitud {
+      0%, 68% { left: -75%; }
+      100% { left: 130%; }
+    }
+
+    .btn-solicitud:hover {
+      background-color: #e0a11b;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(245, 180, 39, 0.45);
+    }
+
+    /* --- FOOTER INSTITUCIONAL --- */
+    footer.footer-itson {
+      background: linear-gradient(180deg, #063b66 0%, #042540 100%);
+      color: #ffffff;
+      border-top: 4px solid #f5b427;
+      padding: 36px 8% 24px;
+    }
+
+    .footer-contenido {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-superior {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+    }
+
+    .footer-redes-legales {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .redes-iconos {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .red-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s ease;
+    }
+
+    .red-btn:hover {
+      background-color: #f5b427;
+      border-color: #f5b427;
+      color: #063b66;
+      transform: translateY(-3px) rotate(5deg);
+    }
+
+    .red-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .footer-enlaces {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-enlaces a {
+      color: #eaf5ff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .footer-enlaces a:hover {
+      color: #f5b427;
+      text-decoration: underline;
+    }
+
+    .footer-aniversario {
+      text-align: center;
+      color: #f5b427;
+      line-height: 1.15;
+      border-left: 2px solid rgba(245, 180, 39, 0.45);
+      padding-left: 20px;
+    }
+
+    .aniversario-numero {
+      font-size: 2.2rem;
+      font-weight: 800;
+      display: inline-block;
+      letter-spacing: -1px;
+    }
+
+    .aniversario-anos {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-left: 4px;
+    }
+
+    .aniversario-texto {
+      font-size: 0.76rem;
+      color: #dbeeff;
+      margin-top: 2px;
+    }
+
+    .aniversario-fechas {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #f5b427;
+      margin-top: 3px;
+    }
+
+    .footer-divisor {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      margin: 4px 0 18px;
+    }
+
+    .footer-direccion {
+      text-align: center;
+      font-size: 0.86rem;
+      color: #dbeeff;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      .grid-perfil,
+      .grid-requisitos {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px 5%;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px 18px;
+      }
+
+      .footer-aniversario {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid rgba(245, 180, 39, 0.35);
+        padding-top: 16px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="itson.pagina.html" class="logo" aria-label="Inicio ITSON">
+      <img src="ITSON.png" alt="Logo ITSON Universidad">
+    </a>
+
+    <nav>
+      <a href="itson.pagina.html">Inicio</a>
+      <a href="Información-genera.html">Información general</a>
+      <a href="mapa-curricular.html">Mapa curricular</a>
+      <a href="procesoDeadmision.html" class="active">Proceso de admisión</a>
+      <a href="https://www.itson.mx" target="_blank" rel="noopener noreferrer" class="btn-portal">Portal ITSON</a>
+    </nav>
+  </header>
+
+  <section class="banner-seccion">
+    <div class="banner-card">
+      <div class="banner-contenido">
+        <span class="banner-etiqueta anim-a1">Aspirantes • Ingeniería en Software</span>
+        <h1 class="anim-a2">Proceso de <span>Admisión</span></h1>
+        <p class="banner-frase anim-a3">Conoce el perfil esperado y los pasos para integrarte al programa educativo de Ingeniería en Software en ITSON.</p>
+        <a href="itson.pagina.html" class="btn-regresar anim-a4">← Volver a Inicio</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="zona-admision">
+    <div class="contenedor-admision">
+
+      <div class="bloque-titulo">
+        <h2>Perfil de Ingreso</h2>
+        <p>Características y bases académicas recomendadas para iniciar la carrera</p>
+      </div>
+
+      <div class="grid-perfil">
+        <article class="tarjeta-admision animar-scroll">
+          <span class="etiqueta-pill">Base académica</span>
+          <h3>El aspirante deberá contar con:</h3>
+          <p>El aspirante a ingresar al Programa Educativo de Ingeniero en Software deberá contar con:</p>
+          <ul class="lista-estilo">
+            <li>Capacidad para resolver problemas básicos en las áreas de aritmética, álgebra, geometría y trigonometría.</li>
+          </ul>
+        </article>
+
+        <article class="tarjeta-admision animar-scroll">
+          <span class="etiqueta-pill">Afinidad con el área</span>
+          <h3>Preferentemente deberá contar con:</h3>
+          <ul class="lista-estilo">
+            <li>Interés por el desarrollo de programas computacionales que den solución a los problemas de las empresas.</li>
+            <li>Capacidad de identificar y resolver problemas mediante algoritmos computacionales.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="bloque-titulo">
+        <h2>Requisitos de Admisión</h2>
+        <p>Lineamientos y evaluaciones que debes cumplir durante el proceso</p>
+      </div>
+
+      <div class="grid-requisitos">
+        <article class="paso-requisito animar-scroll">
+          <span class="num-paso">1</span>
+          <p>Resultar seleccionado en el procedimiento de admisión que, para conocer la capacidad del aspirante, le haya practicado el Instituto;</p>
+        </article>
+
+        <article class="paso-requisito animar-scroll">
+          <span class="num-paso">2</span>
+          <p>Aprobar los exámenes de aptitud y de conocimientos que señale el Instituto;</p>
+        </article>
+
+        <article class="paso-requisito animar-scroll">
+          <span class="num-paso">3</span>
+          <p>Entregar copia certificada del acta de nacimiento;</p>
+        </article>
+
+        <article class="paso-requisito animar-scroll">
+          <span class="num-paso">4</span>
+          <p>Acreditar, con la documentación oficial correspondiente, haber terminado y aprobado íntegramente el ciclo escolar previo al que pretende cursar el solicitante;</p>
+        </article>
+
+        <article class="paso-requisito animar-scroll">
+          <span class="num-paso">5</span>
+          <p>Presentar la solicitud de ingreso, llenado y firmando el aspirante, la forma que el Instituto le proporcionará para tal efecto;</p>
+        </article>
+
+        <article class="paso-requisito animar-scroll">
+          <span class="num-paso">6</span>
+          <p>Presentar un examen de ubicación de competencia lingüística del inglés;</p>
+        </article>
+
+        <article class="paso-requisito animar-scroll">
+          <span class="num-paso">7</span>
+          <p>Presentar el examen de ubicación de matemáticas.</p>
+        </article>
+      </div>
+
+      <div class="caja-solicitud animar-scroll">
+        <div>
+          <h3>¿Listo para iniciar tu trámite?</h3>
+          <p>Para realizar la solicitud de admisión entra a <strong>https://itson.mx/admisiones</strong></p>
+        </div>
+        <a href="https://itson.mx/admisiones" target="_blank" rel="noopener noreferrer" class="btn-solicitud">
+          Ir a Admisiones ITSON ↗
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer-itson">
+    <div class="footer-contenido">
+      <div class="footer-superior">
+        <div class="footer-redes-legales">
+          <div class="redes-iconos">
+            <a href="https://www.facebook.com/ITSONOficial" target="_blank" rel="noopener noreferrer" class="red-btn" aria-label="Facebook ITSON">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.2l.8-3H13V9.5c0-.28.22-.5.5-.5z"/>
+              </svg>
+            </a>
+
+            <a href="https://x.com/ITSONOficial" target="_blank" rel="noopener noreferrer" class="red-btn" aria-label="X ITSON">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.5 4h2.8l-6.1 7 7.2 9h-5.6l-4.4-5.7L6.7 20H3.9l6.5-7.5L3.5 4h5.8l4 5.2L17.5 4zm-1 14.3h1.6L7.9 5.6H6.2l10.3 12.7z"/>
+              </svg>
+            </a>
+
+            <a href="https://www.instagram.com/itsonoficial/" target="_blank" rel="noopener noreferrer" class="red-btn" aria-label="Instagram ITSON">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zm5.75-3.25a1.05 1.05 0 1 1-1.05 1.05 1.05 1.05 0 0 1 1.05-1.05z"/>
+              </svg>
+            </a>
+
+            <a href="https://www.youtube.com/@ITSONOficial" target="_blank" rel="noopener noreferrer" class="red-btn" aria-label="YouTube ITSON">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="footer-enlaces">
+            <a href="https://www.itson.mx" target="_blank" rel="noopener noreferrer">Aviso Legal</a>
+            <a href="https://www.itson.mx" target="_blank" rel="noopener noreferrer">Aviso de privacidad</a>
+          </div>
+        </div>
+
+        <div class="footer-aniversario">
+          <div>
+            <span class="aniversario-numero">50</span>
+            <span class="aniversario-anos">Años</span>
+          </div>
+          <div class="aniversario-texto">de autonomía<br>universitaria</div>
+          <div class="aniversario-fechas">1976 - 2026</div>
+        </div>
+      </div>
+
+      <hr class="footer-divisor">
+
+      <p class="footer-direccion">
+        Instituto Tecnológico de Sonora 5 de Febrero 818 Sur, C.P. 85000. Col. Centro, Ciudad Obregón, Sonora, México.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const elementosAnimados = document.querySelectorAll(".animar-scroll");
+
+    if ("IntersectionObserver" in window) {
+      const observadorAdmision = new IntersectionObserver(
+        (entradas) => {
+          entradas.forEach((entrada) => {
+            if (entrada.isIntersecting) {
+              const indice = Array.from(elementosAnimados).indexOf(entrada.target);
+              setTimeout(() => {
+                entrada.target.classList.add("visible");
+              }, (indice % 4) * 90);
+              observadorAdmision.unobserve(entrada.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      elementosAnimados.forEach((el) => observadorAdmision.observe(el));
+    } else {
+      elementosAnimados.forEach((el) => el.classList.add("visible"));
+    }
+  </script>
+
+</body>
+</html>
